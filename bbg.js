@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const envelope = document.querySelector(".envelope");
+  const giftWrapper = document.querySelector(".bbg-gift-wrapper");
 
-  if (envelope) {
-    envelope.addEventListener("click", function () {
-      this.classList.toggle("open");
+  if (giftWrapper) {
+    giftWrapper.addEventListener("click", function () {
+      this.classList.toggle("bbg-opened");
     });
   }
 });

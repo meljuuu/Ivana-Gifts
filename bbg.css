@@ -13,7 +13,7 @@ html {
 body {
   background: linear-gradient(135deg, #d4d8dc 0%, #c4c9d0 50%, #b4bac4 100%);
   background-size: 400% 400%;
-  animation: gradientShift 15s ease infinite;
+  animation: bbg-gradient-shift 15s ease infinite;
   font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
   font-size: 1.2rem;
   color: #3a3a3a;
@@ -29,7 +29,7 @@ body {
   overflow-x: hidden;
 }
 
-@keyframes gradientShift {
+@keyframes bbg-gradient-shift {
   0% {
     background-position: 0% 50%;
   }
@@ -41,7 +41,7 @@ body {
   }
 }
 
-.envelope {
+.bbg-gift-wrapper {
   background: #5a7a8d;
   border-radius: 0 0 8px 8px;
   width: 340px;
@@ -55,13 +55,13 @@ body {
   cursor: pointer;
 }
 
-.envelope:hover {
+.bbg-gift-wrapper:hover {
   transform: scale(1.02);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
 }
 
-.envelope::before,
-.envelope::after {
+.bbg-gift-wrapper::before,
+.bbg-gift-wrapper::after {
   content: "";
   display: block;
   position: absolute;
@@ -69,7 +69,7 @@ body {
   z-index: 2;
 }
 
-.envelope::before {
+.bbg-gift-wrapper::before {
   left: 0;
   width: 0;
   height: 0;
@@ -78,7 +78,7 @@ body {
   border-color: transparent transparent transparent #6b8fa3;
 }
 
-.envelope::after {
+.bbg-gift-wrapper::after {
   right: 0;
   width: 0;
   height: 0;
@@ -87,25 +87,25 @@ body {
   border-color: transparent transparent #6b8fa3 transparent;
 }
 
-.envelope.open {
+.bbg-gift-wrapper.bbg-opened {
   transform: rotateZ(7deg) translateY(130px) rotateY(-9deg);
 }
 
-.envelope.open .flap-outside {
+.bbg-gift-wrapper.bbg-opened .bbg-seal-top {
   top: -1px;
-  animation: open-flap 0.6s ease-in-out forwards;
+  animation: bbg-seal-open 0.6s ease-in-out forwards;
 }
 
-.envelope.open .flap-outside .flap {
+.bbg-gift-wrapper.bbg-opened .bbg-seal-top .bbg-seal-paper {
   background: #5a7a8d;
 }
 
-.envelope.open .card {
+.bbg-gift-wrapper.bbg-opened .bbg-message-content {
   transform: translateX(14%) translateY(-200px);
   transition-delay: 0.6s;
 }
 
-.envelope .card {
+.bbg-gift-wrapper .bbg-message-content {
   background: linear-gradient(to bottom, #f8f9fa 0%, #f0f2f4 100%);
   position: absolute;
   font-size: 1.2rem;
@@ -123,13 +123,13 @@ body {
   line-height: 1.6;
 }
 
-.envelope .card p {
+.bbg-gift-wrapper .bbg-message-content p {
   margin-bottom: 15px;
   font-size: 17px;
   color: #3a4a5a;
 }
 
-.envelope .flap-container {
+.bbg-gift-wrapper .bbg-seal-wrapper {
   border-radius: 8px;
   overflow: hidden;
   position: absolute;
@@ -141,7 +141,7 @@ body {
   z-index: 3;
 }
 
-.envelope .flap-outside {
+.bbg-gift-wrapper .bbg-seal-top {
   overflow-y: auto;
   transform-origin: 50% 0;
   animation-delay: 0.6s;
@@ -149,12 +149,12 @@ body {
   z-index: 4;
 }
 
-.envelope .flap-outside .flap {
+.bbg-gift-wrapper .bbg-seal-top .bbg-seal-paper {
   background: #6b8fa3;
   backface-visibility: hidden;
 }
 
-.envelope .flap-outside .flap::after {
+.bbg-gift-wrapper .bbg-seal-top .bbg-seal-paper::after {
   background: #5a7a8d;
   backface-visibility: hidden;
   content: "";
@@ -168,19 +168,19 @@ body {
   z-index: 1;
 }
 
-.envelope .flap-inside {
+.bbg-gift-wrapper .bbg-seal-bottom {
   transform: rotateX(180deg);
   border-radius: 0 0 8px 8px;
   overflow: hidden;
 }
 
-.envelope .flap-inside .flap {
+.bbg-gift-wrapper .bbg-seal-bottom .bbg-seal-paper {
   border-radius: 40px 40px 80px 40px;
   border: 2px solid #5a7a8d;
   margin-top: 20px;
 }
 
-.envelope .flap {
+.bbg-gift-wrapper .bbg-seal-paper {
   background: #6b8fa3;
   border: 2px solid #5a7a8d;
   border-radius: 40px;
@@ -194,13 +194,13 @@ body {
   transform: rotateZ(45deg);
   transform-style: preserve-3d;
   transition: all 0.8s ease 0s;
-  z-index: 2;
+  z-index: 6;
 }
 
-.envelope .flap .lining {
+.bbg-gift-wrapper .bbg-seal-paper .bbg-seal-pattern {
   background: linear-gradient(135deg, #8ba3b5 0%, #7a93a5 50%, #6a8395 100%);
   background-size: 200% 200%;
-  animation: liningShift 8s ease infinite;
+  animation: bbg-pattern-shift 8s ease infinite;
   backface-visibility: hidden;
   border-radius: 0 0 40px 0;
   position: absolute;
@@ -210,7 +210,7 @@ body {
   height: 92%;
 }
 
-@keyframes liningShift {
+@keyframes bbg-pattern-shift {
   0% {
     background-position: 0% 50%;
   }
@@ -222,12 +222,12 @@ body {
   }
 }
 
-.envelope svg.string {
+.bbg-gift-wrapper svg.bbg-bow-ribbon {
   position: relative;
   z-index: 10;
 }
 
-@keyframes open-flap {
+@keyframes bbg-seal-open {
   0% {
     transform: rotateX(0deg);
     z-index: 4;
@@ -248,10 +248,10 @@ body > p {
   color: #000;
   font-weight: 400;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  animation: pulse 2s ease-in-out infinite;
+  animation: bbg-text-pulse 2s ease-in-out infinite;
 }
 
-@keyframes pulse {
+@keyframes bbg-text-pulse {
   0%,
   100% {
     opacity: 1;
@@ -268,42 +268,42 @@ body > p {
     padding: 15px 10px;
   }
 
-  .envelope {
+  .bbg-gift-wrapper {
     width: 280px;
     height: 280px;
     min-height: 280px;
     margin: 15px auto;
   }
 
-  .envelope::before {
+  .bbg-gift-wrapper::before {
     border-width: 256px 0 0 260px;
   }
 
-  .envelope::after {
+  .bbg-gift-wrapper::after {
     border-width: 0 0 256px 260px;
   }
 
-  .envelope .flap {
-    width: 260px;
-    height: 260px;
-    margin: -20px 0 0 -131px;
+  .bbg-gift-wrapper .bbg-seal-paper {
+    width: 320px;
+    height: 320px;
+    margin: -20px 0 0 -161px;
   }
 
-  .envelope.open {
+  .bbg-gift-wrapper.bbg-opened {
     transform: rotateZ(5deg) translateY(100px) rotateY(-7deg);
   }
 
-  .envelope.open .card {
+  .bbg-gift-wrapper.bbg-opened .bbg-message-content {
     transform: translateX(14%) translateY(-150px);
   }
 
-  .envelope .card {
+  .bbg-gift-wrapper .bbg-message-content {
     width: 80%;
     padding: 15px 20px;
     font-size: 1rem;
   }
 
-  .envelope .card p {
+  .bbg-gift-wrapper .bbg-message-content p {
     font-size: 15px;
     margin-bottom: 12px;
   }
@@ -314,7 +314,7 @@ body > p {
     padding: 0 10px;
   }
 
-  .envelope svg.string {
+  .bbg-gift-wrapper svg.bbg-bow-ribbon {
     width: 100%;
     height: 100%;
   }
@@ -326,42 +326,43 @@ body > p {
     padding: 10px 5px;
   }
 
-  .envelope {
+  .bbg-gift-wrapper {
     width: 240px;
     height: 240px;
     min-height: 240px;
     margin: 10px auto;
   }
 
-  .envelope::before {
+  .bbg-gift-wrapper::before {
     border-width: 220px 0 0 220px;
   }
 
-  .envelope::after {
+  .bbg-gift-wrapper::after {
     border-width: 0 0 220px 220px;
   }
 
-  .envelope .flap {
-    width: 220px;
-    height: 220px;
-    margin: -20px 0 0 -111px;
+  .bbg-gift-wrapper .bbg-seal-paper {
+    width: 280px;
+    height: 280px;
+    margin: -20px 0 0 -141px;
   }
 
-  .envelope.open {
+  .bbg-gift-wrapper.bbg-opened {
     transform: rotateZ(4deg) translateY(80px) rotateY(-5deg);
   }
 
-  .envelope.open .card {
-    transform: translateX(12%) translateY(-120px);
+  .bbg-gift-wrapper.bbg-opened .bbg-message-content {
+    transform: translateX(12%) translateY(-180px);
   }
 
-  .envelope .card {
+  .bbg-gift-wrapper .bbg-message-content {
     width: 75%;
     padding: 12px 15px;
     font-size: 0.9rem;
+    height: 100%;
   }
 
-  .envelope .card p {
+  .bbg-gift-wrapper .bbg-message-content p {
     font-size: 13px;
     margin-bottom: 10px;
     line-height: 1.5;
@@ -374,38 +375,38 @@ body > p {
     line-height: 1.4;
   }
 
-  .envelope:hover {
+  .bbg-gift-wrapper:hover {
     transform: scale(1);
   }
 }
 
 @media screen and (max-width: 360px) {
-  .envelope {
+  .bbg-gift-wrapper {
     width: 200px;
     height: 200px;
     min-height: 200px;
   }
 
-  .envelope::before {
+  .bbg-gift-wrapper::before {
     border-width: 184px 0 0 180px;
   }
 
-  .envelope::after {
+  .bbg-gift-wrapper::after {
     border-width: 0 0 184px 180px;
   }
 
-  .envelope .flap {
-    width: 180px;
-    height: 180px;
-    margin: -20px 0 0 -91px;
+  .bbg-gift-wrapper .bbg-seal-paper {
+    width: 240px;
+    height: 240px;
+    margin: -20px 0 0 -121px;
   }
 
-  .envelope .card {
-    width: 70%;
-    padding: 10px 12px;
+  .bbg-gift-wrapper .bbg-message-content {
+    width: 80%;
+    padding: 5px 10px;
   }
 
-  .envelope .card p {
+  .bbg-gift-wrapper .bbg-message-content p {
     font-size: 12px;
   }
 
@@ -420,19 +421,22 @@ body > p {
     padding: 10px;
   }
 
-  .envelope {
+  .bbg-gift-wrapper {
     width: 220px;
     height: 220px;
     min-height: 220px;
     margin: 5px auto;
   }
 
-  .envelope.open {
+  .bbg-gift-wrapper.bbg-opened {
     transform: rotateZ(4deg) translateY(60px) rotateY(-5deg);
   }
 
-  .envelope.open .card {
-    transform: translateX(12%) translateY(-100px);
+  .bbg-gift-wrapper.bbg-opened .bbg-message-content {
+    transform: translateX(12%) translateY(-220px);
+  }
+  .bbg-gift-wrapper .bbg-message-content p {
+    font-size: 9px;
   }
 
   body > p {
